@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Headshot Circular Crop &amp; Dark-Mode Feed Previewer (100% Offline)</title>
+  <meta name="description" content="Free offline browser tool to test how your LinkedIn headshot looks at 160 px, 64 px, 48 px and 32 px in Light and Dark Mode, check #OpenToWork ring overlap, and export an 800x800 or 1200x1200 JPG.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">100% browser-local HTML5 Canvas &middot; zero server upload</p>
+    <h1>LinkedIn Circular Crop &amp; Feed Readability Previewer</h1>
+    <p class="lead">Preview any portrait across LinkedIn&rsquo;s four real circular display sizes (160 px profile, 64 px recruiter search, 48 px feed post, and 32 px comment avatar), verify Dark Mode and #OpenToWork ring safe zones, and export a sharp 1:1 JPEG.</p>
+
+    <div class="workbench">
+      <section class="panel" aria-label="Crop controls">
+        <h2>1. Load &amp; frame portrait</h2>
+        <input type="file" id="file-inp" accept="image/*" hidden>
+        <label class="drop" for="file-inp" id="drop-zone">
+          <strong>Choose or drop a portrait</strong>
+          <span>Processed 100% in your browser memory &middot; JPG, PNG or WebP</span>
+        </label>
+
+        <div class="controls">
+          <div class="field">
+            <label for="zoom"><span>Zoom (aim for ~60% face fill)</span><span id="zoom-val">118%</span></label>
+            <input type="range" id="zoom" min="100" max="260" value="118">
+          </div>
+          <div class="field">
+            <label for="pan-y"><span>Vertical eye-line</span><span id="pany-val">-16%</span></label>
+            <input type="range" id="pan-y" min="-100" max="100" value="-16">
+          </div>
+          <div class="field">
+            <label for="pan-x"><span>Horizontal center</span><span id="panx-val">0%</span></label>
+            <input type="range" id="pan-x" min="-100" max="100" value="0">
+          </div>
+          <div class="field">
+            <label for="out-size"><span>Export pixel size</span></label>
+            <select id="out-size">
+              <option value="800" selected>800 &times; 800 px (Recommended fast square)</option>
+              <option value="1200">1200 &times; 1200 px (High-DPI retina square)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <button type="button" class="btn ghost" id="btn-dark">Dark Mode Card</button>
+          <button type="button" class="btn ghost" id="btn-ring">#OpenToWork Ring Guide</button>
+          <button type="button" class="btn ghost" id="btn-reset">Reset</button>
+        </div>
+
+        <button type="button" class="btn full" id="btn-export">Download LinkedIn Square JPG</button>
+      </section>
+
+      <section class="li-stage" aria-label="LinkedIn UI preview">
+        <div class="li-card" id="li-card">
+          <div class="li-banner"></div>
+          <div class="li-card-body">
+            <div class="li-avatar-row">
+              <canvas id="cv-main" class="li-main-av" width="800" height="800"></canvas>
+              <div class="li-mini-row">
+                <div class="li-mini">
+                  <canvas id="cv-64" width="128" height="128" style="width:64px;height:64px"></canvas>
+                  <small>64 px Search</small>
+                </div>
+                <div class="li-mini">
+                  <canvas id="cv-48" width="96" height="96" style="width:48px;height:48px"></canvas>
+                  <small>48 px Feed</small>
+                </div>
+                <div class="li-mini">
+                  <canvas id="cv-32" width="64" height="64" style="width:32px;height:32px"></canvas>
+                  <small>32 px Comment</small>
+                </div>
+              </div>
+            </div>
+            <p class="li-name">Alex Morgan</p>
+            <p class="li-headline">Senior Counsel &middot; Corporate &amp; M&amp;A &middot; New York, NY</p>
+          </div>
+        </div>
+
+        <dl class="metrics">
+          <div class="metric"><dt>Source Resolution</dt><dd id="m-src">Synthetic demo</dd></div>
+          <div class="metric"><dt>Export Target</dt><dd id="m-out">800 &times; 800 px (&ge;400 min)</dd></div>
+          <div class="metric"><dt>Edge Contrast Check</dt><dd id="m-contrast">Balanced studio separation</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <footer class="notes">
+      <p><strong>Privacy:</strong> Every pixel stays inside your browser&rsquo;s local <code>HTMLCanvasElement</code>. Nothing is uploaded anywhere.</p>
+      <p>Open-source utility by <a href="https://lapelly.com/">Lapelly</a> &mdash; need a studio portrait first? Try our <a href="https://lapelly.com/linkedin-headshots/">LinkedIn headshot generator (4 free samples)</a>, inspect <a href="https://lapelly.com/examples/">unretouched before &amp; after pipeline examples</a>, or standardize an office directory with <a href="https://lapelly.com/teams/">Lapelly Teams</a>. Source on <a href="https://github.com/xmasdong/linkedin-headshot-crop-previewer">GitHub (MIT)</a>.</p>
+    </footer>
+  </main>
+  <script src="./previewer.js"></script>
+</body>
+</html>
